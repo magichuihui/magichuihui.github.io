@@ -256,18 +256,6 @@ config domain
 
 The record points to the cluster's ingress VIP. The gateway routes by HTTP `Host` header. If every name under one domain uses the same gateway, use a wildcard instead: `address=/dev.lan/192.168.253.4`.
 
-### Authentication without email
-
-[Multica](https://github.com/multica-ai/multica) supports email verification codes and Google OAuth. It has no local password login. Three modes work for a private deployment:
-
-| Mode | Configuration | Use when |
-| --- | --- | --- |
-| Log lookup | No mail backend. The code is printed in the backend pod log | One-off login |
-| Fixed code | `backend.config.appEnv: development`, `MULTICA_DEV_VERIFICATION_CODE` in the Secret, and `backend.config.accessAllowedEmails` as an allowlist | Long-term use on a private network. Behaves like a password |
-| Real email | `RESEND_API_KEY` in the Secret, or an SMTP relay via `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | You need outbound mail |
-
-Use the fixed-code mode only on an instance that is reachable from a private network, and always pair it with the `ACCESS_ALLOWED_EMAILS` allowlist. Disable it before exposing the instance publicly.
-
 ## Troubleshooting quick reference
 
 | Symptom | Check |
