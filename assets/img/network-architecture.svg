@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e07a1f"/>
+    </marker>
+    <g id="cloud">
+      <path d="M-75,38 C-112,38 -118,4 -84,-2 C-88,-30 -46,-42 -26,-24 C-12,-52 46,-52 56,-22 C90,-30 112,2 90,22 C100,42 66,50 46,40 Z"
+            fill="#ffffff" stroke="#5b6b7a" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="780" fill="#fafbfc"/>
+
+  <!-- Internet -->
+  <use href="#cloud" transform="translate(445,75)"/>
+  <text x="445" y="82" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f3a5f">Internet</text>
+
+  <!-- WAN link -->
+  <line x1="445" y1="122" x2="445" y2="168" stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="458" y="150" font-size="14" fill="#555">WAN</text>
+
+  <!-- OpenWrt router -->
+  <rect x="200" y="172" width="490" height="118" rx="12" fill="#ffffff" stroke="#1f3a5f" stroke-width="2.5"/>
+  <text x="445" y="206" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f3a5f">OpenWrt</text>
+  <text x="445" y="234" text-anchor="middle" font-size="15" fill="#333">LAN gateway 192.168.1.1</text>
+  <text x="445" y="258" text-anchor="middle" font-size="15" fill="#333">Bird BGP · AS 65001</text>
+  <text x="445" y="282" text-anchor="middle" font-size="15" fill="#333">Tailscale subnet router</text>
+
+  <!-- Tailscale cloud + link -->
+  <use href="#cloud" transform="translate(960,110)"/>
+  <text x="960" y="117" text-anchor="middle" font-size="18" font-weight="bold" fill="#0b6464">Tailscale</text>
+  <line x1="868" y1="128" x2="696" y2="214" stroke="#0f8b8d" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="800" y="158" font-size="13" fill="#0b6464">subnet routes</text>
+
+  <!-- Remote devices -->
+  <line x1="960" y1="158" x2="960" y2="190" stroke="#5b6b7a" stroke-width="1.5"/>
+  <rect x="922" y="192" width="28" height="48" rx="5" fill="#eef3f8" stroke="#1f3a5f" stroke-width="1.5"/>
+  <rect x="974" y="206" width="52" height="32" rx="3" fill="#eef3f8" stroke="#1f3a5f" stroke-width="1.5"/>
+  <rect x="966" y="238" width="68" height="5" rx="2" fill="#1f3a5f"/>
+  <text x="960" y="268" text-anchor="middle" font-size="14" fill="#333">Remote devices</text>
+
+  <!-- LAN bus -->
+  <line x1="445" y1="290" x2="445" y2="395" stroke="#1f3a5f" stroke-width="2.5"/>
+  <line x1="150" y1="395" x2="1050" y2="395" stroke="#1f3a5f" stroke-width="2.5"/>
+  <text x="462" y="385" font-size="14" fill="#333">LAN 192.168.1.0/24 (wired + Wi-Fi)</text>
+
+  <!-- waukeen -->
+  <line x1="275" y1="395" x2="275" y2="455" stroke="#1f3a5f" stroke-width="2.5"/>
+  <rect x="120" y="455" width="310" height="185" rx="12" fill="#ffffff" stroke="#0f8b8d" stroke-width="2.5"/>
+  <text x="275" y="492" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f3a5f">waukeen</text>
+  <text x="275" y="517" text-anchor="middle" font-size="14" fill="#333">Kubernetes · MetalLB</text>
+  <rect x="140" y="532" width="96" height="28" rx="14" fill="#e6f4f4" stroke="#0f8b8d" stroke-width="1.5"/>
+  <text x="188" y="551" text-anchor="middle" font-size="14" fill="#0b6464">AS 65009</text>
+  <rect x="140" y="570" width="270" height="30" rx="6" fill="#fff3e6" stroke="#e07a1f" stroke-width="1.5"/>
+  <text x="275" y="590" text-anchor="middle" font-size="14" fill="#9a4f0a">Service pool 192.168.253.0/24</text>
+
+  <!-- LAN clients -->
+  <line x1="595" y1="395" x2="595" y2="455" stroke="#1f3a5f" stroke-width="2.5"/>
+  <rect x="465" y="455" width="260" height="120" rx="12" fill="#ffffff" stroke="#5b6b7a" stroke-width="2"/>
+  <rect x="560" y="478" width="70" height="44" rx="4" fill="#eef3f8" stroke="#1f3a5f" stroke-width="1.5"/>
+  <rect x="548" y="524" width="94" height="6" rx="2" fill="#1f3a5f"/>
+  <text x="595" y="560" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">LAN clients</text>
+
+  <!-- tymora -->
+  <line x1="925" y1="395" x2="925" y2="455" stroke="#1f3a5f" stroke-width="2.5"/>
+  <rect x="770" y="455" width="310" height="185" rx="12" fill="#ffffff" stroke="#0f8b8d" stroke-width="2.5"/>
+  <text x="925" y="492" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f3a5f">tymora</text>
+  <text x="925" y="517" text-anchor="middle" font-size="14" fill="#333">Kubernetes · MetalLB</text>
+  <rect x="790" y="532" width="96" height="28" rx="14" fill="#e6f4f4" stroke="#0f8b8d" stroke-width="1.5"/>
+  <text x="838" y="551" text-anchor="middle" font-size="14" fill="#0b6464">AS 65008</text>
+  <rect x="790" y="570" width="270" height="30" rx="6" fill="#fff3e6" stroke="#e07a1f" stroke-width="1.5"/>
+  <text x="925" y="590" text-anchor="middle" font-size="14" fill="#9a4f0a">Service pool 192.168.254.0/24</text>
+
+  <!-- eBGP sessions (speaker -> router) -->
+  <line x1="232" y1="455" x2="335" y2="292" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrO)"/>
+  <text x="262" y="362" text-anchor="end" font-size="13" font-weight="bold" fill="#c46a12">eBGP</text>
+  <line x1="968" y1="455" x2="560" y2="292" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrO)"/>
+  <text x="820" y="362" font-size="13" font-weight="bold" fill="#c46a12">eBGP</text>
+
+  <!-- Legend -->
+  <line x1="150" y1="700" x2="210" y2="700" stroke="#1f3a5f" stroke-width="2.5"/>
+  <text x="220" y="705" font-size="14" fill="#333">Traffic path</text>
+  <line x1="400" y1="700" x2="460" y2="700" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <text x="470" y="705" font-size="14" fill="#333">eBGP session (MetalLB speaker → router)</text>
+  <text x="150" y="738" font-size="13" fill="#555">Service VIPs: 192.168.253.x → waukeen · 192.168.254.x → tymora · advertised to remote devices via Tailscale</text>
+</svg>
